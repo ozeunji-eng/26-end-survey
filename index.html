@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1년을 돌아보며: 나와 친구들 이야기</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Noto Sans KR Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            paper: '#FFFFFF',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #292524;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 부드러운 노트 질감 배경 패턴 */
+    .notebook-bg {
+      background-image: radial-gradient(#E7E5E4 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* 인쇄 전용 스타일: 개별 리포트만 깔끔하게 출력 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+      }
+      .print-page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page-break:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="notebook-bg min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 고정 진행률 바 & 헤더 -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-stone-200/80">
+    <!-- 진행률 바 -->
+    <div class="w-full h-1.5 bg-stone-200/70 overflow-hidden">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-amber-400 transition-all duration-300 ease-out" style="width: 0%"></div>
+    </div>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 text-xs font-bold shrink-0">✎</span>
+        <span class="text-xs sm:text-sm font-medium text-stone-600 truncate">작성 진행률 <strong id="progressText" class="text-indigo-600 font-semibold">0%</strong></span>
+      </div>
+      <button
+        type="button"
+        id="openTeacherModalBtn"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-stone-500 hover:text-indigo-700 hover:bg-indigo-50 border border-stone-200/90 bg-white/80 transition-colors shrink-0"
+        title="선생님용 설정 및 개별 답변 보기"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>선생님 설정</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 설문 컨테이너 -->
+  <main id="surveyContainer" class="no-print flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- 타이틀 카드 -->
+    <div class="bg-white rounded-3xl shadow-sm border border-stone-200/80 overflow-hidden mb-6">
+      <div class="h-2.5 bg-gradient-to-r from-indigo-500 via-sky-400 to-amber-400"></div>
+      <div class="p-6 sm:p-8">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200/70 mb-3">
+          <span>✨</span>
+          <span>한 해를 마무리하며</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-stone-800 tracking-tight leading-snug">
+          1년을 돌아보며: 나와 친구들 이야기
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed bg-stone-50/80 rounded-2xl p-4 border border-stone-100">
+          자신의 1년을 돌아보며 솔직하게 작성해 주기 바랍니다. 쓰기 어려운 질문은 비워 두어도 됩니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- 설문 폼 -->
+    <form id="surveyForm" novalidate class="space-y-6">
+      <!-- 학생 기본 정보 (필수) -->
+      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">🙋</span>
+            <h2 class="text-lg font-bold text-stone-800">학생 정보</h2>
+          </div>
+          <span class="text-xs font-semibold text-rose-500 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-100">* 필수 입력</span>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-12 gap-3 sm:gap-4">
+          <div class="col-span-1 sm:col-span-2">
+            <label for="grade" class="block text-xs font-semibold text-stone-600 mb-1.5">학년 <span class="text-rose-500">*</span></label>
+            <input type="number" id="grade" name="grade" min="1" max="6" inputmode="numeric" required placeholder="예: 1"
+              class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm sm:text-base font-medium text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all" />
+          </div>
+
+          <div class="col-span-1 sm:col-span-2">
+            <label for="classNum" class="block text-xs font-semibold text-stone-600 mb-1.5">반 <span class="text-rose-500">*</span></label>
+            <input type="number" id="classNum" name="classNum" min="1" max="20" inputmode="numeric" required placeholder="예: 3"
+              class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm sm:text-base font-medium text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all" />
+          </div>
+
+          <div class="col-span-1 sm:col-span-3">
+            <label for="studentNum" class="block text-xs font-semibold text-stone-600 mb-1.5">번호 <span class="text-rose-500">*</span></label>
+            <input type="number" id="studentNum" name="studentNum" min="1" max="50" inputmode="numeric" required placeholder="예: 12"
+              class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-3.5 py-3 text-sm sm:text-base font-medium text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all" />
+          </div>
+
+          <div class="col-span-3 sm:col-span-5">
+            <label for="studentName" class="block text-xs font-semibold text-stone-600 mb-1.5">이름 <span class="text-rose-500">*</span></label>
+            <input type="text" id="studentName" name="studentName" required placeholder="이름을 적어 주세요"
+              class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base font-medium text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all" />
+          </div>
+        </div>
+        <p id="basicInfoError" class="hidden mt-3 text-xs sm:text-sm text-rose-600 font-medium bg-rose-50 border border-rose-200/70 rounded-xl px-3.5 py-2.5">
+          학년, 반, 번호, 이름을 모두 입력해 주세요.
+        </p>
+      </section>
+
+      <!-- 섹션 1: 친구 이야기 -->
+      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-6 sm:p-8 space-y-7">
+        <div class="flex items-center gap-2.5 pb-3 border-b border-stone-100">
+          <span class="w-8 h-8 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold text-base">🤝</span>
+          <h2 class="text-lg sm:text-xl font-bold text-stone-800">친구 이야기</h2>
+        </div>
+
+        <!-- 문항 1 -->
+        <div class="space-y-3">
+          <label class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            1. 우리 반, 다른 반 포함해서 가장 친하게 지내는 친구는 누구인가요? 그 이유는 무엇인가요?
+          </label>
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-indigo-500 font-bold text-sm shrink-0">①</span>
+                <input type="text" id="bf1_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="bf1_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-indigo-500 font-bold text-sm shrink-0">②</span>
+                <input type="text" id="bf2_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="bf2_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-indigo-500 font-bold text-sm shrink-0">③</span>
+                <input type="text" id="bf3_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="bf3_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-indigo-500 font-bold text-sm shrink-0">④</span>
+                <input type="text" id="bf4_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="bf4_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 문항 2 -->
+        <div class="space-y-2">
+          <label for="thankfulFriend" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            2. 올해 나를 도와주었거나 고마웠던 친구는 누구인가요? 어떤 일이 있었나요?
+          </label>
+          <textarea id="thankfulFriend" rows="3" placeholder="고마웠던 친구와 있었던 일을 자유롭게 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <!-- 문항 3 -->
+        <div class="space-y-2">
+          <label for="needsHelpFriend" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            3. 혼자 있을 때가 많거나 도움이 필요해 보이는 친구가 있나요?
+          </label>
+          <textarea id="needsHelpFriend" rows="3" placeholder="생각나는 친구가 있다면 적어 주세요 (비워 두어도 괜찮아요)"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <!-- 문항 4 -->
+        <div class="space-y-2">
+          <label for="wantCloserFriend" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            4. 아직 많이 친하지는 않지만 더 친해지고 싶은 친구가 있나요?
+          </label>
+          <textarea id="wantCloserFriend" rows="3" placeholder="더 친해지고 싶은 친구가 있다면 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <!-- 문항 4-2 -->
+        <div class="space-y-3">
+          <label class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            4-2. 함께 있으면 마음이 불편하거나 자주 부딪히는 친구가 있나요? 그 이유는 무엇인가요?(과거 포함)
+          </label>
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-amber-600 font-bold text-sm shrink-0">①</span>
+                <input type="text" id="unc1_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="unc1_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-amber-600 font-bold text-sm shrink-0">②</span>
+                <input type="text" id="unc2_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="unc2_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-amber-600 font-bold text-sm shrink-0">③</span>
+                <input type="text" id="unc3_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="unc3_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-stone-50/70 p-3 rounded-2xl border border-stone-100">
+              <div class="sm:col-span-4 flex items-center gap-2">
+                <span class="text-amber-600 font-bold text-sm shrink-0">④</span>
+                <input type="text" id="unc4_name" placeholder="이름"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-8">
+                <input type="text" id="unc4_reason" placeholder="이유를 적어 주세요"
+                  class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition-all" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 섹션 2: 나의 1년 -->
+      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-base">🌱</span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-800">나의 1년</h2>
+              <p class="text-xs sm:text-sm text-stone-500 mt-0.5">해당하는 칸에 표 해 주세요. <span class="text-stone-400">(다시 누르면 선택이 해제됩니다)</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 데스크톱/태블릿 테이블 뷰 + 모바일 카드형 뷰 -->
+        <div id="likertContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- 섹션 3: 돌아보기 -->
+      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-2.5 pb-3 border-b border-stone-100">
+          <span class="w-8 h-8 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-base">📖</span>
+          <h2 class="text-lg sm:text-xl font-bold text-stone-800">돌아보기</h2>
+        </div>
+
+        <div class="space-y-2">
+          <label for="q9_memorable" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            9. 올해 가장 기억에 남는 일은 무엇인가요?
+          </label>
+          <textarea id="q9_memorable" rows="3" placeholder="즐거웠던 일, 뜻깊었던 순간 등 기억에 남는 일을 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label for="q10_growth" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            10. 올해 내가 가장 성장했다고 느끼는 점은?
+          </label>
+          <textarea id="q10_growth" rows="3" placeholder="공부, 친구 관계, 마음가짐 등 스스로 멋지게 자란 점을 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+      </section>
+
+      <!-- 섹션 4: 내년의 나 -->
+      <section class="bg-white rounded-3xl shadow-sm border border-stone-200/80 p-6 sm:p-8 space-y-6">
+        <div class="flex items-center gap-2.5 pb-3 border-b border-stone-100">
+          <span class="w-8 h-8 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-base">🌟</span>
+          <h2 class="text-lg sm:text-xl font-bold text-stone-800">내년의 나</h2>
+        </div>
+
+        <div class="space-y-2">
+          <label for="q11_nextYearGoal" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            11. 내년에 꼭 이루고 싶은 것은 무엇인가요?
+          </label>
+          <textarea id="q11_nextYearGoal" rows="3" placeholder="내년에 도전해 보고 싶거나 이루고 싶은 목표를 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label for="q12_hardest" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            12. 올해 가장 힘들었던 일은 무엇인가요?
+          </label>
+          <textarea id="q12_hardest" rows="3" placeholder="속상했거나 힘들었던 일이 있다면 편하게 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label for="q13_toTeacher" class="block text-sm sm:text-base font-semibold text-stone-800 leading-relaxed">
+            12. 마지막으로 선생님에게 하고 싶은 말을 써 주세요.
+          </label>
+          <textarea id="q13_toTeacher" rows="4" placeholder="선생님께 전하고 싶은 감사 인사나 하고 싶은 이야기를 자유롭게 적어 주세요"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/50 px-4 py-3 text-sm sm:text-base text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all resize-y"></textarea>
+        </div>
+      </section>
+
+      <!-- 제출 버튼 영역 -->
+      <div class="pt-2 pb-8 flex flex-col items-center gap-3">
+        <button
+          type="submit"
+          id="submitBtn"
+          class="w-full sm:w-auto min-w-[240px] inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-base shadow-md hover:shadow-lg active:scale-[0.99] transition-all"
+        >
+          <span>설문 제출하기</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+        <p class="text-xs text-stone-400 text-center">
+          작성한 내용은 선생님만 확인할 수 있으니 안심하고 솔직하게 적어 주세요.
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <!-- 제출 완료 화면 -->
+  <section id="completeScreen" class="no-print hidden flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-12 sm:py-20 flex items-center justify-center">
+    <div class="w-full bg-white rounded-3xl shadow-sm border border-stone-200/80 p-8 sm:p-12 text-center space-y-6">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-3xl">
+        🎉
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-800">설문이 잘 제출되었어요!</h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+          한 해를 돌아보며 진심을 담아 작성해 주어서 고마워요.<br />
+          여러분의 소중한 이야기는 선생님이 잘 읽어볼게요.
+        </p>
+      </div>
+      <div class="pt-2">
+        <button
+          type="button"
+          id="newResponseBtn"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition-colors"
+        >
+          <span>새 응답 작성하기</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 선생님 비밀번호 확인 모달 -->
+  <div id="passwordModal" class="no-print hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🔒</span>
+          <h3 class="text-base font-bold text-stone-800">선생님 인증</h3>
+        </div>
+        <button type="button" id="closePasswordModalBtn" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="passwordForm" class="p-6 space-y-4">
+        <p class="text-sm text-stone-600 leading-relaxed">
+          선생님 설정에 들어가려면 비밀번호를 입력해 주세요.
+        </p>
+        <div class="space-y-1.5">
+          <label for="teacherPasswordInput" class="block text-xs font-semibold text-stone-500">비밀번호</label>
+          <input
+            type="password"
+            id="teacherPasswordInput"
+            inputmode="numeric"
+            maxlength="4"
+            autocomplete="off"
+            placeholder="비밀번호 4자리 입력"
+            class="w-full rounded-2xl border border-stone-200 bg-stone-50/60 px-4 py-3 text-center text-lg tracking-[0.4em] font-bold text-stone-800 focus:bg-white focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 outline-none transition-all"
+          />
+          <p id="passwordErrorMsg" class="hidden text-xs font-medium text-rose-600 pt-1">
+            비밀번호가 올바르지 않습니다.
+          </p>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="cancelPasswordBtn"
+            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 text-sm font-semibold transition-colors"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors"
+          >
+            확인
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 선생님 설정 및 개별 답변 보기 모달 -->
+  <div id="teacherModal" class="no-print hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="px-5 sm:px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">👩‍🏫</span>
+          <h3 class="text-base sm:text-lg font-bold text-stone-800">선생님 관리 도구</h3>
+        </div>
+        <button type="button" id="closeTeacherModalBtn" class="p-2 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 탭 네비게이션 -->
+      <div class="px-5 sm:px-6 pt-3 border-b border-stone-100 flex gap-2 bg-white">
+        <button type="button" data-tab="settings" class="teacher-tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-indigo-600 text-indigo-600 transition-colors">
+          구글 시트 연동 설정
+        </button>
+        <button type="button" data-tab="reports" class="teacher-tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition-colors flex items-center gap-1.5">
+          <span>개별 답변 보기</span>
+          <span id="savedCountBadge" class="px-2 py-0.5 text-xs rounded-full bg-stone-100 text-stone-600">0</span>
+        </button>
+      </div>
+
+      <!-- 모달 본문 -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6">
+        <!-- 탭 1: 구글 시트 연동 설정 -->
+        <div id="tabSettings" class="space-y-6">
+          <div class="rounded-2xl bg-indigo-50/70 border border-indigo-100 p-4 text-xs sm:text-sm text-indigo-900 leading-relaxed">
+            <p class="font-semibold mb-1">💡 구글 시트 실시간 저장 &amp; 불러오기</p>
+            <p>Google Apps Script 웹 앱 URL(<code>/exec</code>)을 저장하면 학생들이 어떤 기기에서 제출하든 구글 시트에 저장되며, <strong>개별 답변 보기</strong> 탭에서 바로 불러와 확인하고 인쇄할 수 있습니다.</p>
+          </div>
+
+          <div class="space-y-2">
+            <label for="scriptUrlInput" class="block text-sm font-semibold text-stone-700">Google Apps Script 웹 앱 URL</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
+                class="flex-1 rounded-xl border border-stone-200 px-3.5 py-2.5 text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none" />
+              <button type="button" id="saveScriptUrlBtn"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shrink-0">
+                URL 저장
+              </button>
+            </div>
+            <p id="connectionStatus" class="text-xs text-stone-500 mt-1"></p>
+          </div>
+
+          <!-- 학생용 공유 링크 복사 -->
+          <div class="space-y-2 pt-2 border-t border-stone-100">
+            <label for="shareLinkInput" class="block text-sm font-semibold text-stone-700">학생용 공유 링크</label>
+            <p class="text-xs text-stone-500">나중에 배포한 설문 주소(예: 깃허브 주소)를 직접 입력해 두고 복사해서 공유할 수 있습니다.</p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="shareLinkInput" placeholder="여기에 학생용 설문 주소를 직접 입력해 주세요"
+                class="flex-1 rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-stone-800 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none" />
+              <button type="button" id="copyShareLinkBtn"
+                class="px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-sm font-semibold transition-colors shrink-0">
+                링크 복사
+              </button>
+            </div>
+          </div>
+
+          <!-- Apps Script 빠른 설정 코드 -->
+          <details class="rounded-2xl border border-stone-200 bg-stone-50/70 p-4" open>
+            <summary class="text-sm font-semibold text-stone-700 cursor-pointer select-none">
+              📋 구글 시트 Apps Script 코드 보기 (저장 + 불러오기 통합 버전)
+            </summary>
+            <div class="mt-3 space-y-2">
+              <p class="text-xs text-stone-600 leading-relaxed">
+                1. 새 구글 시트를 열고 상단 메뉴 <strong>확장 프로그램 &gt; Apps Script</strong>를 클릭합니다.<br />
+                2. 기존 코드를 모두 지우고 아래 코드를 붙여넣은 뒤 저장(Ctrl+S)합니다.<br />
+                3. 우측 상단 <strong>배포 &gt; 새 배포 &gt; 웹 앱</strong>(액세스 권한: <strong>모든 사용자</strong>)으로 배포하고, 발급된 <strong>웹 앱 URL(/exec)</strong>을 위 입력칸에 붙여넣으세요.<br />
+                <span class="text-indigo-600 font-medium">* 이미 배포한 적이 있다면 [배포 &gt; 배포 관리 &gt; 연필 아이콘 &gt; 새 버전]으로 다시 배포해야 불러오기 기능이 적용됩니다.</span>
+              </p>
+              <div class="relative">
+                <pre id="appsScriptCode" class="text-xs bg-stone-900 text-stone-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  var headers = [
+    "제출시간", "학년", "반", "번호", "이름",
+    "친한친구1", "친한친구2", "친한친구3", "친한친구4",
+    "고마웠던친구", "도움필요친구", "친해지고싶은친구",
+    "불편한친구1", "불편한친구2", "불편한친구3", "불편한친구4",
+    "5.학교즐거움", "6.쉬는시간친구", "7.상담대상", "8.수업참여",
+    "9.기억남는일", "10.성장한점", "11.내년목표", "12-1.힘들었던일", "12-2.선생님께"
+  ];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+  }
+  sheet.appendRow([
+    data.timestamp, data.grade, data.classNum, data.studentNum, data.name,
+    data.bestFriend1, data.bestFriend2, data.bestFriend3, data.bestFriend4,
+    data.thankfulFriend, data.needsHelpFriend, data.wantCloserFriend,
+    data.uncomfortable1, data.uncomfortable2, data.uncomfortable3, data.uncomfortable4,
+    data.q5_enjoySchool, data.q6_breakTimeFriend, data.q7_someoneToTalk, data.q8_classParticipation,
+    data.q9_memorable, data.q10_growth, data.q11_nextYearGoal, data.q12_hardest, data.q13_toTeacher
+  ]);
+  return ContentService.createTextOutput("OK");
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var values = sheet.getDataRange().getDisplayValues();
+  var results = [];
+  for (var i = 1; i &lt; values.length; i++) {
+    var row = values[i];
+    if (!row[4] &amp;&amp; !row[1]) continue;
+    results.push({
+      timestamp: row[0] || "",
+      grade: row[1] || "",
+      classNum: row[2] || "",
+      studentNum: row[3] || "",
+      name: row[4] || "",
+      bestFriend1: row[5] || "",
+      bestFriend2: row[6] || "",
+      bestFriend3: row[7] || "",
+      bestFriend4: row[8] || "",
+      thankfulFriend: row[9] || "",
+      needsHelpFriend: row[10] || "",
+      wantCloserFriend: row[11] || "",
+      uncomfortable1: row[12] || "",
+      uncomfortable2: row[13] || "",
+      uncomfortable3: row[14] || "",
+      uncomfortable4: row[15] || "",
+      q5_enjoySchool: row[16] || "",
+      q6_breakTimeFriend: row[17] || "",
+      q7_someoneToTalk: row[18] || "",
+      q8_classParticipation: row[19] || "",
+      q9_memorable: row[20] || "",
+      q10_growth: row[21] || "",
+      q11_nextYearGoal: row[22] || "",
+      q12_hardest: row[23] || "",
+      q13_toTeacher: row[24] || ""
+    });
+  }
+  results.reverse();
+  return ContentService.createTextOutput(JSON.stringify(results))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                <button type="button" id="copyScriptCodeBtn"
+                  class="mt-2 px-3.5 py-1.5 rounded-lg bg-white border border-stone-300 hover:bg-stone-100 text-xs font-semibold text-stone-700 transition-colors">
+                  Apps Script 코드 복사
+                </button>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 탭 2: 개별 답변 보기 -->
+        <div id="tabReports" class="hidden space-y-5">
+          <!-- 구글 시트 동기화 상태 바 -->
+          <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="reportSourceBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-200 text-stone-700 shrink-0">이 기기 기록</span>
+              <p id="reportSyncStatus" class="text-xs text-stone-600 truncate">구글 시트 URL을 연결하면 모든 기기의 학생 응답을 불러올 수 있습니다.</p>
+            </div>
+            <button type="button" id="syncSheetBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors shrink-0">
+              <span>🔄 구글 시트에서 불러오기</span>
+            </button>
+          </div>
+
+          <div id="emptyReportsMsg" class="text-center py-12 text-stone-400 space-y-2">
+            <p class="text-3xl">📭</p>
+            <p class="text-sm font-medium text-stone-500">표시할 학생 응답이 아직 없습니다.</p>
+            <p class="text-xs">학생들이 설문을 제출한 뒤 위 <strong>구글 시트에서 불러오기</strong> 버튼을 눌러 확인해 보세요.</p>
+          </div>
+
+          <div id="reportsWrapper" class="hidden space-y-4">
+            <!-- 상단 컨트롤 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+              <div class="flex items-center gap-2 flex-wrap">
+                <label for="studentSelect" class="text-xs font-semibold text-stone-600">학생 선택:</label>
+                <select id="studentSelect" class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-medium text-stone-800 outline-none focus:border-indigo-400"></select>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="printCurrentBtn"
+                  class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                  현재 학생 인쇄
+                </button>
+                <button type="button" id="printAllBtn"
+                  class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs font-semibold transition-colors">
+                  전체 학생 인쇄
+                </button>
+                <button type="button" id="clearLocalBtn"
+                  class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold border border-rose-200/70 transition-colors">
+                  기록 비우기
+                </button>
+              </div>
+            </div>
+
+            <!-- 인라인 삭제 확인 바 -->
+            <div id="clearConfirmBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs sm:text-sm text-rose-800 font-medium">이 브라우저에 저장된 모든 로컬 응답 기록을 삭제할까요?</p>
+              <div class="flex items-center gap-2">
+                <button type="button" id="cancelClearBtn" class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-stone-600">취소</button>
+                <button type="button" id="confirmClearBtn" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold">삭제하기</button>
+              </div>
+            </div>
+
+            <!-- 선택된 학생 리포트 카드 -->
+            <div id="reportCardContainer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인쇄 전용 영역 -->
+  <div id="printArea" class="hidden p-4"></div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toastMsg" class="px-5 py-3 rounded-2xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 상수 정의
+      const STORAGE_KEY_URL = 'yearEndSurvey_scriptUrl';
+      const STORAGE_KEY_SHARE_LINK = 'yearEndSurvey_shareLink';
+      const STORAGE_KEY_RESPONSES = 'yearEndSurvey_responses';
+      const TEACHER_PASSWORD = '0902';
+      const LIKERT_QUESTIONS = [
+        { key: 'q5_enjoySchool', label: '5. 학교에 오는 것이 즐거웠다.' },
+        { key: 'q6_breakTimeFriend', label: '6. 쉬는 시간에 함께 놀 친구가 있었다.' },
+        { key: 'q7_someoneToTalk', label: '7. 힘들 때 이야기할 친구나 선생님이 있었다.' },
+        { key: 'q8_classParticipation', label: '8. 수업에 열심히 참여했다.' },
+      ];
+      const LIKERT_OPTIONS = ['매우 그렇다', '그렇다', '보통이다', '아니다'];
+
+      // 상태 관리
+      let likertValues = {
+        q5_enjoySchool: '',
+        q6_breakTimeFriend: '',
+        q7_someoneToTalk: '',
+        q8_classParticipation: '',
+      };
+      let currentResponses = [];
+      let isViewingSheetData = false;
+      let toastTimer = null;
+
+      // 유틸리티: 토스트 알림
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // 유틸리티: HTML 이스케이프
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // 유틸리티: 친구 이름 + 이유 조합
+      function formatFriendEntry(name, reason) {
+        const n = (name || '').trim();
+        const r = (reason || '').trim();
+        if (n && r) return `${n} (${r})`;
+        return n || r || '';
+      }
+
+      // 유틸리티: 클립보드 복사 (미리보기/iframe 환경에서도 안전하게 동작)
+      async function copyTextToClipboard(text, fallbackElement = null) {
+        if (!text) {
+          showToast('복사할 내용이 없습니다.');
+          return;
+        }
+
+        // 1차 시도: 최신 Clipboard API
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast('클립보드에 복사되었습니다!');
+            return;
+          } catch (clipboardErr) {
+            console.warn('Clipboard API 차단됨, 대체 방식 시도:', clipboardErr);
+          }
+        }
+
+        // 2차 시도: 임시 textarea + execCommand('copy')
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const succeeded = document.execCommand('copy');
+          document.body.removeChild(ta);
+
+          if (succeeded) {
+            showToast('클립보드에 복사되었습니다!');
+            return;
+          }
+        } catch (execErr) {
+          console.warn('execCommand 복사 실패:', execErr);
+        }
+
+        // 3차 시도: 브라우저 정책상 자동 복사가 차단된 경우 텍스트 전체 선택 안내
+        if (fallbackElement) {
+          try {
+            if (fallbackElement.tagName === 'INPUT' || fallbackElement.tagName === 'TEXTAREA') {
+              fallbackElement.focus();
+              fallbackElement.select();
+            } else {
+              const range = document.createRange();
+              range.selectNodeContents(fallbackElement);
+              const selection = window.getSelection();
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            showToast('코드가 전체 선택되었습니다. Ctrl+C(또는 Cmd+C)를 눌러 복사해 주세요.');
+            return;
+          } catch (selectErr) {
+            console.error('텍스트 선택 실패:', selectErr);
+          }
+        }
+
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+
+      // URL 파라미터(?scriptUrl=...)에서 웹 앱 URL 자동 적용
+      function initScriptUrlFromParams() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const paramUrl = (params.get('scriptUrl') || '').trim();
+          if (paramUrl) {
+            localStorage.setItem(STORAGE_KEY_URL, paramUrl);
+          }
+        } catch (e) {
+          console.error('URL 파라미터 처리 오류:', e);
+        }
+      }
+
+      function getSavedScriptUrl() {
+        return localStorage.getItem(STORAGE_KEY_URL) || '';
+      }
+
+      function getSavedResponses() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_RESPONSES);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveResponseLocally(payload) {
+        const list = getSavedResponses();
+        list.unshift(payload);
+        try {
+          localStorage.setItem(STORAGE_KEY_RESPONSES, JSON.stringify(list));
+        } catch (e) {
+          console.error('로컬 저장 오류:', e);
+        }
+      }
+
+      // 섹션 2: 4점 척도 테이블(데스크톱) + 카드형(모바일) 렌더링
+      function renderLikertSection() {
+        const container = document.getElementById('likertContainer');
+        container.innerHTML = '';
+
+        // 1) 데스크톱/태블릿 테이블 뷰 (md 이상)
+        const tableWrapper = document.createElement('div');
+        tableWrapper.className = 'hidden md:block overflow-hidden rounded-2xl border border-stone-200/90';
+
+        let tableHtml = `
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200/80 text-xs font-semibold text-stone-600">
+                <th class="py-3.5 px-4 w-5/12">문항</th>
+                ${LIKERT_OPTIONS.map((opt) => `<th class="py-3.5 px-2 text-center">${opt}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100">
+        `;
+
+        LIKERT_QUESTIONS.forEach((q) => {
+          tableHtml += `
+            <tr class="hover:bg-stone-50/60 transition-colors">
+              <td class="py-4 px-4 text-sm font-medium text-stone-800">${q.label}</td>
+              ${LIKERT_OPTIONS.map((opt) => {
+                const isSelected = likertValues[q.key] === opt;
+                return `
+                  <td class="py-3 px-2 text-center">
+                    <button
+                      type="button"
+                      data-likert-key="${q.key}"
+                      data-likert-val="${opt}"
+                      aria-pressed="${isSelected}"
+                      class="likert-btn w-9 h-9 rounded-full border-2 inline-flex items-center justify-center transition-all ${
+                        isSelected
+                          ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm scale-105'
+                          : 'border-stone-300 bg-white text-transparent hover:border-indigo-300'
+                      }"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </button>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+          `;
+        });
+
+        tableHtml += `</tbody></table>`;
+        tableWrapper.innerHTML = tableHtml;
+        container.appendChild(tableWrapper);
+
+        // 2) 모바일 카드형 뷰 (md 미만)
+        const mobileWrapper = document.createElement('div');
+        mobileWrapper.className = 'md:hidden space-y-3.5';
+
+        LIKERT_QUESTIONS.forEach((q) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-stone-200/80 bg-stone-50/50 p-4 space-y-3';
+          card.innerHTML = `
+            <p class="text-sm font-semibold text-stone-800">${q.label}</p>
+            <div class="grid grid-cols-2 gap-2">
+              ${LIKERT_OPTIONS.map((opt) => {
+                const isSelected = likertValues[q.key] === opt;
+                return `
+                  <button
+                    type="button"
+                    data-likert-key="${q.key}"
+                    data-likert-val="${opt}"
+                    aria-pressed="${isSelected}"
+                    class="likert-btn py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all text-center ${
+                      isSelected
+                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                        : 'bg-white text-stone-600 border-stone-200 hover:border-indigo-300'
+                    }"
+                  >
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+          mobileWrapper.appendChild(card);
+        });
+
+        container.appendChild(mobileWrapper);
+
+        // 클릭 이벤트 바인딩 (다시 클릭 시 선택 해제)
+        container.querySelectorAll('.likert-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-likert-key');
+            const val = btn.getAttribute('data-likert-val');
+            likertValues[key] = likertValues[key] === val ? '' : val;
+            renderLikertSection();
+            updateProgress();
+          });
+        });
+      }
+
+      // 진행률 계산 및 업데이트
+      function updateProgress() {
+        let filled = 0;
+        const total = 15;
+
+        const hasBasic =
+          document.getElementById('grade').value.trim() &&
+          document.getElementById('classNum').value.trim() &&
+          document.getElementById('studentNum').value.trim() &&
+          document.getElementById('studentName').value.trim();
+        if (hasBasic) filled++;
+
+        const hasQ1 = [1, 2, 3, 4].some(
+          (i) =>
+            document.getElementById(`bf${i}_name`).value.trim() ||
+            document.getElementById(`bf${i}_reason`).value.trim()
+        );
+        if (hasQ1) filled++;
+
+        if (document.getElementById('thankfulFriend').value.trim()) filled++;
+        if (document.getElementById('needsHelpFriend').value.trim()) filled++;
+        if (document.getElementById('wantCloserFriend').value.trim()) filled++;
+
+        const hasQ4_2 = [1, 2, 3, 4].some(
+          (i) =>
+            document.getElementById(`unc${i}_name`).value.trim() ||
+            document.getElementById(`unc${i}_reason`).value.trim()
+        );
+        if (hasQ4_2) filled++;
+
+        LIKERT_QUESTIONS.forEach((q) => {
+          if (likertValues[q.key]) filled++;
+        });
+
+        ['q9_memorable', 'q10_growth', 'q11_nextYearGoal', 'q12_hardest', 'q13_toTeacher'].forEach((id) => {
+          if (document.getElementById(id).value.trim()) filled++;
+        });
+
+        const percent = Math.round((filled / total) * 100);
+        document.getElementById('progressBar').style.width = `${percent}%`;
+        document.getElementById('progressText').textContent = `${percent}%`;
+      }
+
+      // 설문 제출 처리
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const grade = document.getElementById('grade').value.trim();
+        const classNum = document.getElementById('classNum').value.trim();
+        const studentNum = document.getElementById('studentNum').value.trim();
+        const name = document.getElementById('studentName').value.trim();
+        const errorBox = document.getElementById('basicInfoError');
+
+        if (!grade || !classNum || !studentNum || !name) {
+          errorBox.classList.remove('hidden');
+          document.getElementById('grade').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('학년, 반, 번호, 이름을 모두 입력해 주세요.');
+          return;
+        }
+        errorBox.classList.add('hidden');
+
+        const now = new Date();
+        const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+          now.getDate()
+        ).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(
+          2,
+          '0'
+        )}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+        const payload = {
+          timestamp,
+          grade,
+          classNum,
+          studentNum,
+          name,
+          bestFriend1: formatFriendEntry(
+            document.getElementById('bf1_name').value,
+            document.getElementById('bf1_reason').value
+          ),
+          bestFriend2: formatFriendEntry(
+            document.getElementById('bf2_name').value,
+            document.getElementById('bf2_reason').value
+          ),
+          bestFriend3: formatFriendEntry(
+            document.getElementById('bf3_name').value,
+            document.getElementById('bf3_reason').value
+          ),
+          bestFriend4: formatFriendEntry(
+            document.getElementById('bf4_name').value,
+            document.getElementById('bf4_reason').value
+          ),
+          thankfulFriend: document.getElementById('thankfulFriend').value.trim(),
+          needsHelpFriend: document.getElementById('needsHelpFriend').value.trim(),
+          wantCloserFriend: document.getElementById('wantCloserFriend').value.trim(),
+          uncomfortable1: formatFriendEntry(
+            document.getElementById('unc1_name').value,
+            document.getElementById('unc1_reason').value
+          ),
+          uncomfortable2: formatFriendEntry(
+            document.getElementById('unc2_name').value,
+            document.getElementById('unc2_reason').value
+          ),
+          uncomfortable3: formatFriendEntry(
+            document.getElementById('unc3_name').value,
+            document.getElementById('unc3_reason').value
+          ),
+          uncomfortable4: formatFriendEntry(
+            document.getElementById('unc4_name').value,
+            document.getElementById('unc4_reason').value
+          ),
+          q5_enjoySchool: likertValues.q5_enjoySchool,
+          q6_breakTimeFriend: likertValues.q6_breakTimeFriend,
+          q7_someoneToTalk: likertValues.q7_someoneToTalk,
+          q8_classParticipation: likertValues.q8_classParticipation,
+          q9_memorable: document.getElementById('q9_memorable').value.trim(),
+          q10_growth: document.getElementById('q10_growth').value.trim(),
+          q11_nextYearGoal: document.getElementById('q11_nextYearGoal').value.trim(),
+          q12_hardest: document.getElementById('q12_hardest').value.trim(),
+          q13_toTeacher: document.getElementById('q13_toTeacher').value.trim(),
+        };
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>제출하는 중...</span>';
+
+        saveResponseLocally(payload);
+
+        const scriptUrl = getSavedScriptUrl();
+        if (scriptUrl) {
+          try {
+            await fetch(scriptUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload),
+            });
+          } catch (err) {
+            console.error('구글 시트 전송 오류:', err);
+          }
+        }
+
+        document.getElementById('surveyContainer').classList.add('hidden');
+        document.getElementById('completeScreen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
+          <span>설문 제출하기</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        `;
+      }
+
+      // 새 응답 작성하기
+      function resetSurvey() {
+        document.getElementById('surveyForm').reset();
+        likertValues = {
+          q5_enjoySchool: '',
+          q6_breakTimeFriend: '',
+          q7_someoneToTalk: '',
+          q8_classParticipation: '',
+        };
+        renderLikertSection();
+        updateProgress();
+        document.getElementById('completeScreen').classList.add('hidden');
+        document.getElementById('surveyContainer').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 개별 학생 리포트 카드 HTML 생성
+      function buildReportCardHtml(item, isPrint = false) {
+        const friends = [item.bestFriend1, item.bestFriend2, item.bestFriend3, item.bestFriend4].filter(Boolean);
+        const uncomfortables = [
+          item.uncomfortable1,
+          item.uncomfortable2,
+          item.uncomfortable3,
+          item.uncomfortable4,
+        ].filter(Boolean);
+
+        const emptyText = '<span class="text-stone-400 italic">미작성</span>';
+
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-5 ${isPrint ? 'print-page-break' : ''}">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-200">
+              <div>
+                <h4 class="text-lg font-bold text-stone-800">
+                  ${escapeHtml(item.grade)}학년 ${escapeHtml(item.classNum)}반 ${escapeHtml(item.studentNum)}번 ${escapeHtml(item.name)}
+                </h4>
+                <p class="text-xs text-stone-500 mt-0.5">1년을 돌아보며: 나와 친구들 이야기</p>
+              </div>
+              <span class="text-xs text-stone-400 bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-100">${escapeHtml(item.timestamp)}</span>
+            </div>
+
+            <!-- 친구 이야기 -->
+            <div class="space-y-3">
+              <h5 class="text-sm font-bold text-indigo-700 bg-indigo-50/70 px-3 py-1.5 rounded-lg inline-block">1. 친구 이야기</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">가장 친하게 지내는 친구</p>
+                  <p class="text-stone-800 whitespace-pre-line">${friends.length ? friends.map((f, idx) => `${idx + 1}. ${escapeHtml(f)}`).join('\n') : emptyText}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">불편하거나 자주 부딪히는 친구</p>
+                  <p class="text-stone-800 whitespace-pre-line">${uncomfortables.length ? uncomfortables.map((f, idx) => `${idx + 1}. ${escapeHtml(f)}`).join('\n') : emptyText}</p>
+                </div>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">도와주었거나 고마웠던 친구</p>
+                  <p class="text-stone-800 whitespace-pre-line">${item.thankfulFriend ? escapeHtml(item.thankfulFriend) : emptyText}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                    <p class="text-xs font-semibold text-stone-500 mb-1">혼자 있거나 도움이 필요해 보이는 친구</p>
+                    <p class="text-stone-800 whitespace-pre-line">${item.needsHelpFriend ? escapeHtml(item.needsHelpFriend) : emptyText}</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                    <p class="text-xs font-semibold text-stone-500 mb-1">더 친해지고 싶은 친구</p>
+                    <p class="text-stone-800 whitespace-pre-line">${item.wantCloserFriend ? escapeHtml(item.wantCloserFriend) : emptyText}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 나의 1년 -->
+            <div class="space-y-2">
+              <h5 class="text-sm font-bold text-amber-700 bg-amber-50/70 px-3 py-1.5 rounded-lg inline-block">2. 나의 1년</h5>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-stone-500 mb-1">학교 즐거움</p>
+                  <p class="font-bold text-stone-800">${item.q5_enjoySchool ? escapeHtml(item.q5_enjoySchool) : emptyText}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-stone-500 mb-1">쉬는 시간 친구</p>
+                  <p class="font-bold text-stone-800">${item.q6_breakTimeFriend ? escapeHtml(item.q6_breakTimeFriend) : emptyText}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-stone-500 mb-1">힘들 때 상담 대상</p>
+                  <p class="font-bold text-stone-800">${item.q7_someoneToTalk ? escapeHtml(item.q7_someoneToTalk) : emptyText}</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-stone-500 mb-1">수업 참여도</p>
+                  <p class="font-bold text-stone-800">${item.q8_classParticipation ? escapeHtml(item.q8_classParticipation) : emptyText}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 돌아보기 & 내년의 나 -->
+            <div class="space-y-2 text-sm">
+              <h5 class="text-sm font-bold text-emerald-700 bg-emerald-50/70 px-3 py-1.5 rounded-lg inline-block">3. 돌아보기 &amp; 내년의 나</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">9. 올해 가장 기억에 남는 일</p>
+                  <p class="text-stone-800 whitespace-pre-line">${item.q9_memorable ? escapeHtml(item.q9_memorable) : emptyText}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">10. 올해 가장 성장한 점</p>
+                  <p class="text-stone-800 whitespace-pre-line">${item.q10_growth ? escapeHtml(item.q10_growth) : emptyText}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">11. 내년에 꼭 이루고 싶은 것</p>
+                  <p class="text-stone-800 whitespace-pre-line">${item.q11_nextYearGoal ? escapeHtml(item.q11_nextYearGoal) : emptyText}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-50 border border-stone-100">
+                  <p class="text-xs font-semibold text-stone-500 mb-1">12-1. 올해 가장 힘들었던 일</p>
+                  <p class="text-stone-800 whitespace-pre-line">${item.q12_hardest ? escapeHtml(item.q12_hardest) : emptyText}</p>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100">
+                <p class="text-xs font-semibold text-indigo-700 mb-1">12-2. 선생님에게 하고 싶은 말</p>
+                <p class="text-stone-800 whitespace-pre-line">${item.q13_toTeacher ? escapeHtml(item.q13_toTeacher) : emptyText}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 개별 답변 목록 UI 렌더링 (구글 시트 또는 로컬 데이터 공용)
+      function renderReportsList(responses, fromSheet) {
+        currentResponses = Array.isArray(responses) ? responses : [];
+        isViewingSheetData = Boolean(fromSheet);
+
+        document.getElementById('savedCountBadge').textContent = currentResponses.length;
+
+        const sourceBadge = document.getElementById('reportSourceBadge');
+        const clearLocalBtn = document.getElementById('clearLocalBtn');
+        const emptyMsg = document.getElementById('emptyReportsMsg');
+        const wrapper = document.getElementById('reportsWrapper');
+        const select = document.getElementById('studentSelect');
+        const cardContainer = document.getElementById('reportCardContainer');
+
+        if (isViewingSheetData) {
+          sourceBadge.textContent = '구글 시트 연동';
+          sourceBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 shrink-0';
+          clearLocalBtn.classList.add('hidden');
+        } else {
+          sourceBadge.textContent = '이 기기 기록';
+          sourceBadge.className = 'px-2.5 py-1 rounded-full text-xs font-semibold bg-stone-200 text-stone-700 shrink-0';
+          clearLocalBtn.classList.remove('hidden');
+        }
+
+        if (currentResponses.length === 0) {
+          emptyMsg.classList.remove('hidden');
+          wrapper.classList.add('hidden');
+        } else {
+          emptyMsg.classList.add('hidden');
+          wrapper.classList.remove('hidden');
+          select.innerHTML = currentResponses
+            .map((r, idx) => {
+              const timeStr = r.timestamp ? ` (${escapeHtml(String(r.timestamp).slice(0, 16))})` : '';
+              return `<option value="${idx}">${escapeHtml(r.grade)}학년 ${escapeHtml(r.classNum)}반 ${escapeHtml(
+                r.studentNum
+              )}번 ${escapeHtml(r.name)}${timeStr}</option>`;
+            })
+            .join('');
+          cardContainer.innerHTML = buildReportCardHtml(currentResponses[0], false);
+        }
+      }
+
+      // 구글 시트에서 전체 학생 응답 불러오기 (doGet 호출)
+      async function fetchResponsesFromSheet(silent = false) {
+        const scriptUrl = getSavedScriptUrl();
+        const statusEl = document.getElementById('reportSyncStatus');
+        const syncBtn = document.getElementById('syncSheetBtn');
+
+        if (!scriptUrl) {
+          statusEl.textContent = '구글 시트 URL이 연결되지 않아 이 기기의 기록만 표시합니다.';
+          renderReportsList(getSavedResponses(), false);
+          if (!silent) showToast('먼저 [구글 시트 연동 설정]에서 웹 앱 URL을 저장해 주세요.');
+          return;
+        }
+
+        syncBtn.disabled = true;
+        syncBtn.innerHTML = '<span>⏳ 불러오는 중...</span>';
+        statusEl.textContent = '구글 시트에서 학생 응답을 가져오고 있습니다...';
+
+        try {
+          const response = await fetch(scriptUrl, { method: 'GET' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data)) throw new Error('응답 형식 오류');
+
+          renderReportsList(data, true);
+          statusEl.textContent = `구글 시트에서 총 ${data.length}명의 응답을 불러왔습니다.`;
+          if (!silent) showToast(`구글 시트에서 ${data.length}명의 응답을 불러왔습니다.`);
+        } catch (err) {
+          console.error('구글 시트 불러오기 오류:', err);
+          statusEl.textContent = '불러오기 실패: Apps Script를 최신 코드(doGet 포함)로 새 버전 배포했는지 확인해 주세요.';
+          renderReportsList(getSavedResponses(), false);
+          if (!silent) showToast('구글 시트 불러오기에 실패했습니다. Apps Script 새 버전 배포를 확인해 주세요.');
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.innerHTML = '<span>🔄 구글 시트에서 불러오기</span>';
+        }
+      }
+
+      // 선생님 모달 UI 업데이트
+      function updateTeacherModalUI() {
+        const savedUrl = getSavedScriptUrl();
+        const urlInput = document.getElementById('scriptUrlInput');
+        const statusEl = document.getElementById('connectionStatus');
+        const shareInput = document.getElementById('shareLinkInput');
+
+        urlInput.value = savedUrl;
+        if (savedUrl) {
+          statusEl.textContent = '✅ 구글 시트 웹 앱 URL이 연결되어 있습니다.';
+          statusEl.className = 'text-xs text-emerald-600 font-medium mt-1';
+        } else {
+          statusEl.textContent = 'ℹ️ 아직 URL이 연결되지 않았습니다. 웹 앱 URL(/exec)을 붙여넣고 저장해 주세요.';
+          statusEl.className = 'text-xs text-stone-500 mt-1';
+        }
+
+        shareInput.value = localStorage.getItem(STORAGE_KEY_SHARE_LINK) || '';
+
+        if (!isViewingSheetData) {
+          renderReportsList(getSavedResponses(), false);
+        }
+      }
+
+      // 모달 탭 전환
+      function switchTeacherTab(tabName) {
+        const tabSettings = document.getElementById('tabSettings');
+        const tabReports = document.getElementById('tabReports');
+        document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+          const isTarget = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('border-indigo-600', isTarget);
+          btn.classList.toggle('text-indigo-600', isTarget);
+          btn.classList.toggle('border-transparent', !isTarget);
+          btn.classList.toggle('text-stone-500', !isTarget);
+        });
+        if (tabName === 'settings') {
+          tabSettings.classList.remove('hidden');
+          tabReports.classList.add('hidden');
+        } else {
+          tabSettings.classList.add('hidden');
+          tabReports.classList.remove('hidden');
+          if (getSavedScriptUrl()) {
+            fetchResponsesFromSheet(true);
+          } else {
+            updateTeacherModalUI();
+          }
+        }
+      }
+
+      // 초기화
+      window.addEventListener('DOMContentLoaded', () => {
+        initScriptUrlFromParams();
+        renderLikertSection();
+        updateProgress();
+
+        const form = document.getElementById('surveyForm');
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('submit', handleFormSubmit);
+
+        document.getElementById('newResponseBtn').addEventListener('click', resetSurvey);
+
+        // 비밀번호 인증 모달
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('teacherPasswordInput');
+        const passwordErrorMsg = document.getElementById('passwordErrorMsg');
+        const modal = document.getElementById('teacherModal');
+
+        function openPasswordModal() {
+          passwordInput.value = '';
+          passwordErrorMsg.classList.add('hidden');
+          passwordModal.classList.remove('hidden');
+          setTimeout(() => passwordInput.focus(), 50);
+        }
+
+        function closePasswordModal() {
+          passwordModal.classList.add('hidden');
+          passwordInput.value = '';
+          passwordErrorMsg.classList.add('hidden');
+        }
+
+        document.getElementById('openTeacherModalBtn').addEventListener('click', openPasswordModal);
+        document.getElementById('closePasswordModalBtn').addEventListener('click', closePasswordModal);
+        document.getElementById('cancelPasswordBtn').addEventListener('click', closePasswordModal);
+        passwordModal.addEventListener('click', (e) => {
+          if (e.target === passwordModal) closePasswordModal();
+        });
+
+        passwordForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (passwordInput.value.trim() === TEACHER_PASSWORD) {
+            closePasswordModal();
+            updateTeacherModalUI();
+            modal.classList.remove('hidden');
+          } else {
+            passwordErrorMsg.classList.remove('hidden');
+            passwordInput.value = '';
+            passwordInput.focus();
+          }
+        });
+
+        document.getElementById('closeTeacherModalBtn').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+
+        // 탭 전환
+        document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTeacherTab(btn.getAttribute('data-tab')));
+        });
+
+        // 웹 앱 URL 저장
+        document.getElementById('saveScriptUrlBtn').addEventListener('click', () => {
+          const url = document.getElementById('scriptUrlInput').value.trim();
+          if (url && !url.startsWith('https://')) {
+            showToast('올바른 https:// 웹 앱 URL을 입력해 주세요.');
+            return;
+          }
+          if (url) {
+            localStorage.setItem(STORAGE_KEY_URL, url);
+            showToast('구글 시트 웹 앱 URL이 저장되었습니다!');
+          } else {
+            localStorage.removeItem(STORAGE_KEY_URL);
+            showToast('저장된 URL이 초기화되었습니다.');
+          }
+          updateTeacherModalUI();
+        });
+
+        // 공유 링크 입력 시 자동 저장
+        document.getElementById('shareLinkInput').addEventListener('input', (e) => {
+          localStorage.setItem(STORAGE_KEY_SHARE_LINK, e.target.value.trim());
+        });
+
+        // 공유 링크 복사
+        document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
+          const shareEl = document.getElementById('shareLinkInput');
+          const link = shareEl.value.trim();
+          if (!link) {
+            showToast('복사할 학생용 공유 링크를 먼저 입력해 주세요.');
+            shareEl.focus();
+            return;
+          }
+          copyTextToClipboard(link, shareEl);
+        });
+
+        // Apps Script 코드 복사
+        document.getElementById('copyScriptCodeBtn').addEventListener('click', () => {
+          const codeEl = document.getElementById('appsScriptCode');
+          copyTextToClipboard(codeEl.textContent, codeEl);
+        });
+
+        // 구글 시트에서 불러오기 버튼
+        document.getElementById('syncSheetBtn').addEventListener('click', () => {
+          fetchResponsesFromSheet(false);
+        });
+
+        // 학생 선택 변경
+        document.getElementById('studentSelect').addEventListener('change', (e) => {
+          const idx = Number(e.target.value);
+          if (currentResponses[idx]) {
+            document.getElementById('reportCardContainer').innerHTML = buildReportCardHtml(currentResponses[idx], false);
+          }
+        });
+
+        // 현재 학생 인쇄
+        document.getElementById('printCurrentBtn').addEventListener('click', () => {
+          const idx = Number(document.getElementById('studentSelect').value || 0);
+          if (!currentResponses[idx]) return;
+          document.getElementById('printArea').innerHTML = buildReportCardHtml(currentResponses[idx], true);
+          window.print();
+        });
+
+        // 전체 학생 인쇄
+        document.getElementById('printAllBtn').addEventListener('click', () => {
+          if (!currentResponses.length) return;
+          document.getElementById('printArea').innerHTML = currentResponses
+            .map((item) => buildReportCardHtml(item, true))
+            .join('');
+          window.print();
+        });
+
+        // 로컬 기록 비우기
+        const confirmBox = document.getElementById('clearConfirmBox');
+        document.getElementById('clearLocalBtn').addEventListener('click', () => {
+          confirmBox.classList.remove('hidden');
+        });
+        document.getElementById('cancelClearBtn').addEventListener('click', () => {
+          confirmBox.classList.add('hidden');
+        });
+        document.getElementById('confirmClearBtn').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY_RESPONSES);
+          confirmBox.classList.add('hidden');
+          renderReportsList([], false);
+          showToast('로컬 응답 기록이 삭제되었습니다.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
